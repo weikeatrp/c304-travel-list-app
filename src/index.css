@@ -1,132 +1,199 @@
-@import url("https://fonts.googleapis.com/css2?family=Monoton&family=Quicksand:wght@500;700&display=swap");
-
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-html {
-  font-size: 62.5%;
-}
-
 body {
-  font-size: 2.4rem;
-  font-family: sans-serif;
-  color: #5a3e2b;
-  font-family: "Quicksand";
-  font-weight: 500;
+  font-family: Arial, sans-serif;
+  background-color: #f1f5f9;
+  color: #1e293b;
 }
 
 .app {
   width: 100%;
-  height: 100vh;
+  min-height: 100vh;
   display: grid;
   grid-template-rows: auto auto 1fr auto;
 }
 
+/* Logo */
+
 h1 {
+  background-color: #1e3a5f;
+  color: white;
   text-align: center;
-  background-color: #f4a226;
-  font-family: "Monoton";
-  font-size: 8rem;
-  text-transform: uppercase;
-  font-weight: 400;
-  word-spacing: 30px;
-  letter-spacing: -5px;
-  padding: 2.4rem 0;
+  font-size: 42px;
+  letter-spacing: 2px;
+  padding: 35px 15px;
 }
 
+/* Add item form */
+
 .add-form {
-  background-color: #e5771f;
-  padding: 2.8rem 0;
+  background-color: #dbeafe;
+  padding: 25px;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.8rem;
+  flex-wrap: wrap;
+  gap: 15px;
 }
 
-h3 {
-  margin-right: 1.6rem;
-  font-size: 2.4rem;
+.add-form h3 {
+  font-size: 18px;
 }
 
 button,
 select,
 input {
-  background-color: #ffebb3;
-  color: #5a3e2b;
   font-family: inherit;
-  border: none;
-  border-radius: 10rem;
-  padding: 1.2rem 3.2rem;
-  font-weight: 700;
-  font-size: 1.8rem;
-  cursor: pointer;
+  font-size: 15px;
 }
 
-.add-form button {
-  text-transform: uppercase;
-  background-color: #76c7ad;
+select,
+input[type="text"] {
+  padding: 12px 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background-color: white;
 }
+
+input[type="text"] {
+  width: 240px;
+}
+
+button {
+  background-color: #0d9488;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+button:hover {
+  background-color: #0f766e;
+}
+
+/* Packing list */
 
 .list {
-  background-color: #5a3e2b;
-  color: #ffebb3;
-  padding: 4rem 0;
-
+  background-color: #f8fafc;
+  padding: 35px;
   display: flex;
-  justify-content: space-between;
   flex-direction: column;
-  gap: 3.2rem;
   align-items: center;
-}
-
-.actions button,
-.list select {
-  text-transform: uppercase;
-  padding: 0.8rem 2.4rem;
-  font-size: 1.4rem;
-  font-weight: 700;
-  margin: 0 0.8rem;
+  justify-content: space-between;
+  gap: 25px;
 }
 
 .list ul {
   list-style: none;
-  width: 80%;
-  overflow: auto;
-
+  width: 90%;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1.2rem;
-  justify-content: center;
-  align-content: start;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(240px, 1fr)
+  );
+  gap: 15px;
 }
 
 .list li {
+  background-color: white;
+  padding: 18px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
   display: flex;
   align-items: center;
-  gap: 1.2rem;
+  gap: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
 }
 
-input[type="checkbox"] {
-  height: 2rem;
-  width: 2rem;
-  accent-color: #e5771f;
+.list li span {
+  flex: 1;
+  overflow-wrap: anywhere;
 }
 
 .list li button {
-  cursor: pointer;
   background: none;
-  border: none;
-  font-size: 1.8rem;
-  padding: 0.8rem;
-  transform: translateY(2px);
+  padding: 5px;
+  font-size: 17px;
 }
 
-.stats {
-  background-color: #76c7ad;
+.list li button:hover {
+  background-color: #fee2e2;
+}
+
+input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: #0d9488;
+  cursor: pointer;
+}
+
+.empty-message {
+  color: #64748b;
   text-align: center;
-  font-weight: 700;
-  padding: 3.2rem 0;
+  padding: 30px;
+  font-size: 18px;
+}
+
+/* Sorting and clear button */
+
+.actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.actions button {
+  background-color: #dc2626;
+}
+
+.actions button:hover {
+  background-color: #b91c1c;
+}
+
+/* Statistics footer */
+
+.stats {
+  background-color: #1e3a5f;
+  color: white;
+  text-align: center;
+  padding: 25px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: 30px;
+  }
+
+  .add-form {
+    flex-direction: column;
+  }
+
+  .add-form input[type="text"] {
+    width: 100%;
+  }
+
+  .list {
+    padding: 20px;
+  }
+
+  .list ul {
+    width: 100%;
+    grid-template-columns: 1fr;
+  }
+
+  .stats {
+    font-size: 15px;
+  }
 }
